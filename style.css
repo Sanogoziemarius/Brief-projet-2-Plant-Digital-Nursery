@@ -297,3 +297,45 @@ changer la direction (axe) mettre en colonne et mettre des espaces entre eux*/
   font-size: 18px;
 }
 
+/* mise en place du média query pour les élément de la nav, les différentes étapes
+le texte des images, les images */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .textetimage {
+        flex-direction: column;
+    }
+
+    .tailledutexteP {
+        font-size: 32px;
+    }
+
+    .elementsouslimagedronecapteur {
+        grid-template-columns: 1fr;
+    }
+
+    .elementdelanav {
+        flex-wrap: wrap;
+    }
+
+    .etape {
+        flex: 0 0 45%;
+    }
+
+    .imagefrise {
+        width: 100%;
+    }
+
+    .premieresection {
+        flex-direction: column;
+    }
+
+    .premieresection .colonne:nth-child(n) {
+        width: 100%;
+    }
+}
