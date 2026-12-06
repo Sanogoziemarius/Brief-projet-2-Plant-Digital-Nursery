@@ -1,0 +1,299 @@
+/* je vais supprimer les marges par defaut que le navigateur ajoute
+pour avoir un contrôle total *{} j'utilise box-sizing pour empêcher l'addittion
+de mes dimenssions */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* je met un arrière plan blanc au body, je défini la police et si cette police 
+n'existe pas je qu'il utlise une autre police. je défini également les interligne et 
+la couleur des textes du body */
+
+body{
+    background-color: white;
+    font-family: 'Times New Roman', Times, serif;
+    color: black;
+    line-height: 1.6;
+}
+
+/*suppression des puces sur les listes et aussi des ligne qui apparaissent sur les lien 
+au survol de la souris et dédinir la couleur des texte des lien de la balise <a>*/
+
+.etape, ul{
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+    color: rgb(12, 10, 10);
+}
+
+.textedelanavbar{
+    color: aliceblue;
+}
+/*------------------------------------le haut de page(header)-------------------------*/
+/* je vais placer les éléments côte à côte dans mon header, les séparer. je vais mettre le 
+texte du logo tout a gauche et les la barre de navigation tout a droite. fixer la barre, elle restera 
+fixe au scrolle et éviter que les éléments se chevauche*/
+
+header{
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(20deg, #295c3a, #2a8f47, #265434);
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+    /*definir la police du texte du logo, sa taille et la mettre en gras et définir 
+    le positionnement des composante de la navbar, la taille du texte et les écarts entre
+    les éléments*/
+
+.tailletextlogo { 
+    font-family: 'Times New Roman', Times, serif;
+     font-size: 26px; 
+     font-weight: bold;
+     color: white; 
+}
+
+.listedelanavbar { 
+    display: flex; 
+    gap: 30px;
+    font-size: 16px;
+    color: white;
+    font-weight: bold;
+}
+/* ---------------------------------------le main --------------------------------------*/
+/* mettre le texte de presentation et l'image côte à côte avec un expacement de 40px
+et la faire basculer sur l'axe verticale et la centrer. les deux élément de cette div 
+doivent partager le même espace */
+.textetimage {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 40px;
+}
+
+.textedepresentation,
+.dimensiondemonimage1 { flex: 1;}
+
+/* le texte de presentation et le paragraphe explicatif, style de la taille, la police, et 
+les interlignes mettre un espaces entre le grand titre et le paragraphe*/
+.tailledutexteP { 
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 55px; 
+    line-height: 1.15;
+    margin-bottom: 20px; 
+}
+
+.tailleparagraphe { 
+    font-size: 25px; 
+    line-height: 1.6; 
+    margin-bottom: 24px; 
+}
+
+/*mettre le boutton a la ligne et le styliser, aussi ajouter un effet 
+pour que le changement de couleur ne soit pas brusque avec inline-block
+et puis au survol de la souris changer la couleur*/
+.boutton a {
+    display: inline-block;
+    background-color: rgb(8, 130, 8);
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    font-size: 25px;
+}
+
+.boutton a:hover {
+    background-color: #1f4a2c;
+}
+
+/* dimenssionnement de l'image, elle prend toute la largeur de la colonne et une hauteur fixe*/
+.dimensiondemonimage1 img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 14px;
+    background-color: #e3dcc8;
+}
+
+/*les 3 cartes sous l'image, creer une 3colonnes avec un espacement égale et 
+un espace en dessous d'elle*/
+
+.elementsouslimagedronecapteur {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 40px;
+    margin-bottom: 50px;
+    font-size: 20px;
+}
+
+/* mettre un cadre sur les texte qui explique le role de chaque technologie(drone, capteurs, et pépinière
+définir également le style*/
+.elementsouslimagedronecapteur div{
+    background-color: white;
+    border: 1px solid #e5dfd0;
+    border-radius: 12px;
+    padding: 20px;
+}
+/*style de la frise, aligner les élémeents côte à côte faire les animations: le zoom 
+qaund la souris survol, faire flotter les éléments de la frise, faire un décalage pour quz cela est l'air 
+d'une sorte d'excalier, changer de couleur quand le curseur survol(jaune) et l'image s'aggrandi()un zoom*/
+
+/* cadrier la zone de la frise a l'intérieur */
+
+.menu{
+    padding: 0 40px 60px;
+}
+/*Faire le positionnement des éléments de la frise, les mettres côte à côte. Donner a chaque étape (un éléments de la frise)
+des espaces égales et les faire flotter avec une animation de manière progressive et en boucle*/
+
+.titrefrise{
+    margin-bottom: 20px;
+}
+
+.elementdelanav{
+    display: flex;
+    gap: 10px;
+}
+
+.etape{
+    flex: 1;
+    animation: flotter 5s ease-in-out infinite;
+}
+
+.imagefrise{
+    width: 200px;
+    height: 100px;
+    object-fit: fill;
+    border-radius: 15px;
+}
+
+.titre{
+    font-weight: bold;
+}
+/* Faire une animation @keyframes créer un mouvement vers le haut, de la position initial vers le haut et faire un 
+décalage de temps sur certains éléments pourqu'il parte avec un retard pour créer un mouvement de vague*/
+
+@keyframes flotter{
+    0%, 100% {transform:translateY(0); }
+    50%      {transform:translateY(-15px); }
+}
+
+.etape:nth-child(even){
+    animation-delay: 2s;
+}
+.etape:hover{
+    animation-play-state: paused;
+}
+
+/*mettre côte à côte les élement de la balise <a> (le texte, l'image) avec un flexbox et 
+changer la direction (axe) mettre en colonne et mettre des espaces entre eux*/
+.elementdelanav a{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px
+}
+
+/* style des différent numéro, faire des cercles pour les numéro,centrer les numéros dans le cercle*/
+.numero{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #0D6B1D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/*Rendre les numéros jaune au survol de la souris et zoomer l'image progressivement*/
+.elementdelanav a:hover .numero{
+    background-color: yellow;
+}
+
+.elementdelanav a:hover img{
+    transform: scale(1.25);
+}
+
+.etape img{
+    transition: transform 0.5s ease;
+}
+
+/*----------------------------- pied de page (footer)------------------------------*/
+.monpieddepage {
+  background: linear-gradient(20deg, #295c3a, #2a8f47, #265434);
+  color: white;
+  padding: 28px 0 22px 12px;
+}
+
+.premieresection {
+  display: flex;
+  gap: 30px;
+  margin-left: 12px;
+}
+
+.colonne:nth-child(1) {
+  width: 382px;
+}
+
+.colonne:nth-child(2) {
+  width: 167px;
+}
+
+.colonne:nth-child(3) {
+  width: 330px;
+}
+
+.monpieddepage h2,
+.monpieddepage h3,
+.monpieddepage p {
+  margin: 0;
+  line-height: 24px;
+}
+
+.monpieddepage h3 {
+  font-size: 20px;
+  color: rgb(5, 5, 5);
+}
+
+.colonne:first-child h2 {
+  font-size: 22px;
+  color: rgb(255, 255, 255);
+}
+
+.colonne p {
+  font-size: 18px;
+  max-width: 437px;
+}
+
+.monpieddepage li {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.colonne:nth-child(3) ul {
+  display: grid;
+  grid-template-columns: 170px auto;
+}
+
+.monpieddepage a {
+  color: white;
+  text-decoration: none;
+}
+
+.monpieddepage a:hover {
+  text-decoration: underline;
+}
+
+.basdupiedpage p {
+  font-size: 18px;
+}
+

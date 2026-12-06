@@ -1,0 +1,135 @@
+
+/*La couleur de fond de la page et délimité la zone où le contenu sera*/
+.pageetape{
+    background-color: white;
+}
+
+.contenuetape {
+    max-width: 1230px; 
+    margin: 0 auto;            
+    padding: 20px 40px 60px;
+}
+
+/*mettre le retour au menu a gauche et le comptage des étape a droite. style des liens et texte */
+
+.hautdepage {
+    display: flex;
+    justify-content: space-between;
+}
+
+.lienretourmenu {
+    color: green;
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+.compteur {
+    color: green;
+    font-weight: bold;
+}
+
+.contenuetape h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: rgb(4, 43, 4);
+    margin: 4px 0 18px;
+}
+
+/*style de la grande image, dimenssionnement */
+.grandimage{
+    display: block;     
+    width: 100%;
+    height: 350px;
+    object-fit: cover;     
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+/* position de la vidéo et du texte, les mettre côte à côte. dimenssionner la vidéo et le texte*/
+.videoettexte {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 28px;
+    align-items: center;               
+    margin-bottom: 24px;
+}
+
+.videoettexte video {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: black;
+}
+
+.videotexte p {
+    font-size: 25px;
+    line-height: 1.7;
+}
+
+/*position des 3 images de de la galérie, dimenssionnement des images et légendes*/
+.galerie{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.galerie img{
+    display: block;
+    width:100% ;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0 ;
+}
+
+.galerie figcaption{
+    background-color: rgb(6, 165, 6);
+    padding: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+     border-radius: 0 0 12px 12px; 
+}
+
+/*style de ma bar de navigation aller plus loin, position des éléments et style des textes*/
+.plusloin{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: rgb(171, 174, 171);
+    border:1px solid black;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    width: 700px;
+}
+
+.plusloin{
+    color: rgb(3, 52, 3) ;
+    font-weight: bold;
+    text-decoration: underline;
+    
+}
+
+.pluslointitre{
+    color: rgb(3, 52, 3);
+    font-weight: bold;
+
+}
+
+/*les liens pour suivant et précédent*/
+.navigationetapes {
+    display: flex;
+    justify-content: space-between;  
+    align-items: center;
+}
+
+.lienprecedent,
+.boutonsuivant{
+    color: green;
+    text-decoration: underline;
+    font-size: 18px;
+}
+
